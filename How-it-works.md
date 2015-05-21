@@ -1,10 +1,16 @@
 The LCR-Meter uses a voltage divider to determine the impedance of the unknown component. Using the measurement frequency the capacitance or inductance value can be calculated.
 
-The relationship between Rx and Rref (if the component being measured is a resistor) is depicted in the following image. The factor 1 / (Rx + 1)  is visualized along the x-axis and the measurement value Vmeasurement  / Vgenerator is viualised along the y-axis.
+![divider](https://github.com/moolenaar/lcr-meter/blob/develop/doc/divider.jpg)
+
+The relationship between Rx and Rref (if the component being measured is a resistor) is depicted in the following image. The normalized factor 1 / (Rx + 1)  is visualized along the x-axis and the measurement value Vmeasurement  / Vgenerator is viualised along the y-axis.
+
+![transfer](https://github.com/moolenaar/lcr-meter/blob/develop/doc/transfer.jpg)
 
 For large Rx values the measurement voltage becomes small. So LCR-Meter uses only the first part up to Vmeasurement  / Vgenerator = 1.3 (x-axis).
 
 The type of component (resistor, inductor or capacitor) can be determined in two ways. First by using the phase between the input signal and the measurement signal. This method did not produce accurate values in my setup. So I used a different approach. The type of component can also be determined by observing the measurement value using different measurement frequencies. If the measurement value deceases with higher frequencies the component is actually a capacitor. If the measurement value increases with higher frequencies the component is an inductor. If the measurement value does not change then the component is a resistor.
+
+![block schema](https://github.com/moolenaar/lcr-meter/blob/develop/doc/block%20schema.jpg)
 
 The LCR-Meter uses an analog multiplexer to change the measurement scale. A standard 74HC4051 is used. This multiplexer has, at 3.3V power supply, a resistance of about 80 ohms that varies considerably with temperature and different signal voltages. So a third ADC is used to measure the resistance of this multiplexer as a function of the voltage from the DAC. 
 
